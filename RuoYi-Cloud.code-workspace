@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"java.compile.nullAnalysis.mode": "automatic",
+		"chat.tools.terminal.autoApprove": {
+			"mvn -q clean": true,
+			"mvn -q -DexcludeTransitive=true dependency:list": true
+		},
+		"java.configuration.updateBuildConfiguration": "interactive"
+	}
+}
