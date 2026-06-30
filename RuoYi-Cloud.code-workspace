@@ -10,7 +10,12 @@
 			"mvn -q clean": true,
 			"mvn -q -DexcludeTransitive=true dependency:list": true,
 			"/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java": true,
-			"/opt/homebrew/Cellar/maven/3.9.11/bin/mvn": true
+			"/opt/homebrew/Cellar/maven/3.9.11/bin/mvn": true,
+			"printf": true,
+			"/^cd /Users/ran/code/RuoYi-Cloud && python3 - <<'PY'\nimport xml\\.etree\\.ElementTree as ET\nfrom pathlib import Path\nimport re\nfiles = list\\(Path\\('\\.'\\)\\.rglob\\('pom\\.xml'\\)\\)\nfor p in sorted\\(files\\):\n    tree = ET\\.parse\\(p\\)\n    root = tree\\.getroot\\(\\)\n    ns = \\{'ns': 'http://maven\\.apache\\.org/POM/4\\.0\\.0'\\}\n    props = \\{c\\.tag\\.split\\('\\}',1\\)\\[1\\]:c\\.text for c in root\\.find\\('ns:properties', ns\\) or \\[\\]\\}\n    for dep in root\\.findall\\('\\.//ns:dependency', ns\\):\n        groupId = dep\\.find\\('ns:groupId', ns\\)\n        artifactId = dep\\.find\\('ns:artifactId', ns\\)\n        version = dep\\.find\\('ns:version', ns\\)\n        scope = dep\\.find\\('ns:scope', ns\\)\n        if groupId is None or artifactId is None or version is None:\n            continue\n        if scope is not None and scope\\.text\\.strip\\(\\) == 'test':\n            continue\n        gid = groupId\\.text\\.strip\\(\\)\n        aid = artifactId\\.text\\.strip\\(\\)\n        ver = version\\.text\\.strip\\(\\)\n        if ver\\.startswith\\('\\$\\{'\\) and ver\\.endswith\\('\\}'\\):\n            prop = ver\\[2:-1\\]\n            ver = props\\.get\\(prop, ver\\)\n        if ver\\.startswith\\('\\$\\{'\\):\n            continue\n        print\\(f'\\{p\\}:\\{gid\\}:\\{aid\\}:\\{ver\\}'\\)\nPY$/": {
+				"approve": true,
+				"matchCommandLine": true
+			}
 		},
 		"java.configuration.updateBuildConfiguration": "interactive"
 	}
