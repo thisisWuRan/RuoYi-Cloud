@@ -8,7 +8,9 @@
 		"java.compile.nullAnalysis.mode": "automatic",
 		"chat.tools.terminal.autoApprove": {
 			"mvn -q clean": true,
-			"mvn -q -DexcludeTransitive=true dependency:list": true
+			"mvn -q -DexcludeTransitive=true dependency:list": true,
+			"/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home/bin/java": true,
+			"/opt/homebrew/Cellar/maven/3.9.11/bin/mvn": true
 		},
 		"java.configuration.updateBuildConfiguration": "interactive"
 	}
